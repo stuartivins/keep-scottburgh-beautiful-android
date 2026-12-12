@@ -71,13 +71,24 @@ class MainActivity : Activity() {
         )
 
         for (i in items.indices step 2) {
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            row.addView(makeCard(items[i]), LinearLayout.LayoutParams(0, dp(132), 1f).apply {
-                marginEnd = dp(7); bottomMargin = dp(10)
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+            }
+            row.addView(makeCard(items[i]), LinearLayout.LayoutParams(
+                if (i + 1 < items.size) 0 else -1,
+                dp(132),
+                if (i + 1 < items.size) 1f else 0f
+            ).apply {
+                if (i + 1 < items.size) marginEnd = dp(7)
+                bottomMargin = dp(10)
             })
-            row.addView(makeCard(items[i + 1]), LinearLayout.LayoutParams(0, dp(132), 1f).apply {
-                marginStart = dp(7); bottomMargin = dp(10)
-            })
+            if (i + 1 < items.size) {
+                row.addView(makeCard(items[i + 1]), LinearLayout.LayoutParams(0, dp(132), 1f).apply {
+                    marginStart = dp(7)
+                    bottomMargin = dp(10)
+                })
+            }
             content.addView(row)
         }
 
