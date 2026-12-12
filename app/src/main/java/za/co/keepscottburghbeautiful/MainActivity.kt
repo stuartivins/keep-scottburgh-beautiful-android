@@ -257,9 +257,6 @@ class MainActivity : Activity() {
                 "Nkorho Bush Lodge",
                 "Rosie's Pan — Greater Kruger"
             )
-            "Cities & Towns" -> arrayOf(
-                "Sea Point & Lion's Head — Cape Town"
-            )
             else -> emptyArray()
         }
         val urls = when (category) {
@@ -275,9 +272,6 @@ class MainActivity : Activity() {
                 "https://www.youtube.com/watch?v=gdrNUUf-cQw",
                 "https://www.youtube.com/watch?v=dIChLG4_WNs",
                 "https://www.youtube.com/watch?v=Cq2qCph6Lx8"
-            )
-            "Cities & Towns" -> arrayOf(
-                "https://www.youtube.com/watch?v=4r7x8JY9p6Q"
             )
             else -> emptyArray()
         }
