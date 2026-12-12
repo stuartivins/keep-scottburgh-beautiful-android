@@ -245,15 +245,55 @@ class MainActivity : Activity() {
     private fun showLiveCameras(category: String) {
         val cameras = when (category) {
             "Beaches & Surf" -> arrayOf(
-                "Scottburgh Main Beach — KSB",
-                "Clifton 4th Beach — SA Webcams"
+                "Clifton 4th Beach — Cape Town",
+                "Jeffreys Bay — Supertubes",
+                "Muizenberg — Wave Watchers"
+            )
+            "Wildlife & Safari" -> arrayOf(
+                "Djuma Cam — Gowrie Dam",
+                "Tembe Elephant Park",
+                "Kalahari Salt Pan",
+                "Olifants River — Greater Kruger",
+                "Nkorho Bush Lodge",
+                "Rosie's Pan — Greater Kruger",
+                "Cat Eye — Naledi Lodge",
+                "Wild Africa Live"
+            )
+            "Cities & Towns" -> arrayOf(
+                "Sea Point & Lion's Head — Cape Town"
+            )
+            "Nature & Scenery" -> arrayOf(
+                "Lisbon Falls — Mpumalanga"
+            )
+            "Birds & Conservation" -> arrayOf(
+                "Black Eagle Nest Cam — South Africa"
             )
             else -> emptyArray()
         }
         val urls = when (category) {
             "Beaches & Surf" -> arrayOf(
-                "https://rtsp.me/embed/zidHa95b/",
-                "https://www.youtube.com/watch?v=IGu55JrxyHU"
+                "https://www.youtube.com/watch?v=IGu55JrxyHU",
+                "https://www.youtube.com/watch?v=4Zu64CmAjMo",
+                "https://www.youtube.com/watch?v=QGvjAPzImR8"
+            )
+            "Wildlife & Safari" -> arrayOf(
+                "https://www.youtube.com/watch?v=iUdDKf9aDUU",
+                "https://www.youtube.com/watch?v=0P_LBKqVbfs",
+                "https://www.youtube.com/watch?v=ZVRUiKmCs84",
+                "https://www.youtube.com/watch?v=NapztoCaKFY",
+                "https://www.youtube.com/watch?v=dIChLG4_WNs",
+                "https://www.youtube.com/watch?v=Cq2qCph6Lx8",
+                "https://www.youtube.com/watch?v=QGvjAPzImR8",
+                "https://www.youtube.com/watch?v=qpukdDslCjk"
+            )
+            "Cities & Towns" -> arrayOf(
+                "https://www.youtube.com/watch?v=4Zu64CmAjMo"
+            )
+            "Nature & Scenery" -> arrayOf(
+                "https://www.youtube.com/watch?v=0P_LBKqVbfs"
+            )
+            "Birds & Conservation" -> arrayOf(
+                "https://www.youtube.com/watch?v=_xhLV-TJpd8"
             )
             else -> emptyArray()
         }
@@ -261,7 +301,7 @@ class MainActivity : Activity() {
         if (cameras.isEmpty()) {
             AlertDialog.Builder(this)
                 .setTitle(category)
-                .setMessage("No direct live video feed has been verified for this category yet. We will add cameras only after confirming their actual stream.")
+                .setMessage("No camera links have been added to this category yet.")
                 .setPositiveButton("OK", null)
                 .show()
             return
