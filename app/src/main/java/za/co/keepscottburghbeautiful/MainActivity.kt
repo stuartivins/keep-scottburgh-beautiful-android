@@ -245,9 +245,7 @@ class MainActivity : Activity() {
     private fun showLiveCameras(category: String) {
         val cameras = when (category) {
             "Beaches & Surf" -> arrayOf(
-                "Clifton 4th Beach — Cape Town",
-                "Jeffreys Bay — Supertubes",
-                "Muizenberg — Wave Watchers"
+                "Clifton 4th Beach — Cape Town"
             )
             "Wildlife & Safari" -> arrayOf(
                 "Djuma Cam — Gowrie Dam",
@@ -262,9 +260,6 @@ class MainActivity : Activity() {
             "Cities & Towns" -> arrayOf(
                 "Sea Point & Lion's Head — Cape Town"
             )
-            "Nature & Scenery" -> arrayOf(
-                "Lisbon Falls — Mpumalanga"
-            )
             "Birds & Conservation" -> arrayOf(
                 "Black Eagle Nest Cam — South Africa"
             )
@@ -272,9 +267,7 @@ class MainActivity : Activity() {
         }
         val urls = when (category) {
             "Beaches & Surf" -> arrayOf(
-                "https://www.youtube.com/watch?v=IGu55JrxyHU",
-                "https://www.youtube.com/watch?v=4Zu64CmAjMo",
-                "https://www.youtube.com/watch?v=QGvjAPzImR8"
+                "https://www.youtube.com/watch?v=IGu55JrxyHU"
             )
             "Wildlife & Safari" -> arrayOf(
                 "https://www.youtube.com/watch?v=iUdDKf9aDUU",
@@ -288,9 +281,6 @@ class MainActivity : Activity() {
             )
             "Cities & Towns" -> arrayOf(
                 "https://www.youtube.com/watch?v=4Zu64CmAjMo"
-            )
-            "Nature & Scenery" -> arrayOf(
-                "https://www.youtube.com/watch?v=0P_LBKqVbfs"
             )
             "Birds & Conservation" -> arrayOf(
                 "https://www.youtube.com/watch?v=_xhLV-TJpd8"
