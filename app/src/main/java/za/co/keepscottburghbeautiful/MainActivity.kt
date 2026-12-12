@@ -246,32 +246,14 @@ class MainActivity : Activity() {
         val cameras = when (category) {
             "Beaches & Surf" -> arrayOf(
                 "Scottburgh Main Beach — KSB",
-                "Supertubes — Jeffreys Bay",
-                "Clifton 4th Beach — Cape Town"
-            )
-            "Wildlife & Safari" -> arrayOf(
-                "Tembe Elephant Park",
-                "Kalahari Salt Pan",
-                "Olifants River — Greater Kruger",
-                "Djuma Cam",
-                "Nkorho Bush Lodge",
-                "Rosie's Pan — Greater Kruger"
+                "Clifton 4th Beach — SA Webcams"
             )
             else -> emptyArray()
         }
         val urls = when (category) {
             "Beaches & Surf" -> arrayOf(
                 "https://rtsp.me/embed/zidHa95b/",
-                "https://www.youtube.com/watch?v=7rdk79WCsQs",
                 "https://www.youtube.com/watch?v=IGu55JrxyHU"
-            )
-            "Wildlife & Safari" -> arrayOf(
-                "https://www.youtube.com/watch?v=0P_LBKqVbfs",
-                "https://www.youtube.com/watch?v=ZVRUiKmCs84",
-                "https://www.youtube.com/watch?v=NapztoCaKFY",
-                "https://www.youtube.com/watch?v=gdrNUUf-cQw",
-                "https://www.youtube.com/watch?v=dIChLG4_WNs",
-                "https://www.youtube.com/watch?v=Cq2qCph6Lx8"
             )
             else -> emptyArray()
         }
@@ -279,7 +261,7 @@ class MainActivity : Activity() {
         if (cameras.isEmpty()) {
             AlertDialog.Builder(this)
                 .setTitle(category)
-                .setMessage("No direct live video feeds have been verified for this category yet. We will add cameras only when a working live stream is available.")
+                .setMessage("No direct live video feed has been verified for this category yet. We will add cameras only after confirming their actual stream.")
                 .setPositiveButton("OK", null)
                 .show()
             return
