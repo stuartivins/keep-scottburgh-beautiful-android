@@ -145,7 +145,7 @@ class MainActivity : Activity() {
                     "Community projects" -> showProjects()
                     "Upcoming events" -> openUrl(website)
                     "Become a volunteer" -> showVolunteerForm()
-                    "LIVE BEACH CAM" -> openUrl("https://keepscottburghbeautiful.co.za/beach-cam/")
+                    "LIVE BEACH CAM" -> openUrl("https://rtsp.me/embed/zidHa95b/")
                 }
             }
         }
