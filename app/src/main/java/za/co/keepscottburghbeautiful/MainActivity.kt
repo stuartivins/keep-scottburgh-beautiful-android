@@ -80,6 +80,14 @@ class MainActivity : Activity() {
             content.addView(row)
         }
 
+        // A full-width shortcut for the official live Scottburgh beach camera.
+        content.addView(
+            makeCard(Pair("📹", "LIVE BEACH CAM")),
+            LinearLayout.LayoutParams(-1, dp(104)).apply {
+                bottomMargin = dp(10)
+            }
+        )
+
         val contactTitle = makeText("GET IN TOUCH", 16f, Color.WHITE, true)
         contactTitle.gravity = Gravity.CENTER
         contactTitle.setPadding(0, dp(12), 0, dp(8))
@@ -137,6 +145,7 @@ class MainActivity : Activity() {
                     "Community projects" -> showProjects()
                     "Upcoming events" -> openUrl(website)
                     "Become a volunteer" -> showVolunteerForm()
+                    "LIVE BEACH CAM" -> openUrl("https://keepscottburghbeautiful.co.za/beach-cam/")
                 }
             }
         }
