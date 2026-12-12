@@ -66,7 +66,8 @@ class MainActivity : Activity() {
             Pair("📰", "Latest updates"),
             Pair("🌳", "Community\nprojects"),
             Pair("📅", "Upcoming\nevents"),
-            Pair("🤝", "Become a\nvolunteer")
+            Pair("🤝", "Become a\nvolunteer"),
+            Pair("🇿🇦", "South Africa\nLive")
         )
 
         for (i in items.indices step 2) {
@@ -145,7 +146,7 @@ class MainActivity : Activity() {
                     "Community projects" -> showProjects()
                     "Upcoming events" -> openUrl(website)
                     "Become a volunteer" -> showVolunteerForm()
-                    "LIVE BEACH CAM" -> openUrl("https://rtsp.me/embed/zidHa95b/")
+                    "South Africa Live" -> showSouthAfricaLive()
                 }
             }
         }
@@ -221,6 +222,43 @@ class MainActivity : Activity() {
                     sendEmail("KSB volunteer enquiry", body, null)
                 }
             }.show()
+    }
+
+    private fun showSouthAfricaLive() {
+        val categories = arrayOf(
+            "🏖️  Beaches & Surf",
+            "🦁  Wildlife & Safari",
+            "🚦  Traffic & Roads",
+            "🏙️  Cities & Towns",
+            "🌿  Nature & Scenery",
+            "🐦  Birds & Conservation"
+        )
+        AlertDialog.Builder(this)
+            .setTitle("🇿🇦 South Africa Live")
+            .setItems(categories) { _, which ->
+                showLiveCameras(categories[which].substringAfter("  "))
+            }
+            .setNegativeButton("Close", null)
+            .show()
+    }
+
+    private fun showLiveCameras(category: String) {
+        if (category == "Beaches & Surf") {
+            AlertDialog.Builder(this)
+                .setTitle("Beaches & Surf")
+                .setItems(arrayOf("Scottburgh Main Beach — Live")) { _, _ ->
+                    openUrl("https://rtsp.me/embed/zidHa95b/")
+                }
+                .setNegativeButton("Back") { _, _ -> showSouthAfricaLive() }
+                .show()
+            return
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(category)
+            .setMessage("We are checking camera streams for this category. Only working live feeds will be added here.")
+            .setPositiveButton("OK", null)
+            .show()
     }
 
     private fun showProjects() {
