@@ -243,21 +243,58 @@ class MainActivity : Activity() {
     }
 
     private fun showLiveCameras(category: String) {
-        if (category == "Beaches & Surf") {
+        val cameras = when (category) {
+            "Beaches & Surf" -> arrayOf(
+                "Scottburgh Main Beach — KSB",
+                "Supertubes — Jeffreys Bay",
+                "Clifton 4th Beach — Cape Town"
+            )
+            "Wildlife & Safari" -> arrayOf(
+                "Tembe Elephant Park",
+                "Kalahari Salt Pan",
+                "Olifants River — Greater Kruger",
+                "Djuma Cam",
+                "Nkorho Bush Lodge",
+                "Rosie's Pan — Greater Kruger"
+            )
+            "Cities & Towns" -> arrayOf(
+                "Sea Point & Lion's Head — Cape Town"
+            )
+            else -> emptyArray()
+        }
+        val urls = when (category) {
+            "Beaches & Surf" -> arrayOf(
+                "https://rtsp.me/embed/zidHa95b/",
+                "https://www.youtube.com/watch?v=7rdk79WCsQs",
+                "https://www.youtube.com/watch?v=IGu55JrxyHU"
+            )
+            "Wildlife & Safari" -> arrayOf(
+                "https://www.youtube.com/watch?v=0P_LBKqVbfs",
+                "https://www.youtube.com/watch?v=ZVRUiKmCs84",
+                "https://www.youtube.com/watch?v=NapztoCaKFY",
+                "https://www.youtube.com/watch?v=gdrNUUf-cQw",
+                "https://www.youtube.com/watch?v=dIChLG4_WNs",
+                "https://www.youtube.com/watch?v=Cq2qCph6Lx8"
+            )
+            "Cities & Towns" -> arrayOf(
+                "https://www.youtube.com/watch?v=4r7x8JY9p6Q"
+            )
+            else -> emptyArray()
+        }
+
+        if (cameras.isEmpty()) {
             AlertDialog.Builder(this)
-                .setTitle("Beaches & Surf")
-                .setItems(arrayOf("Scottburgh Main Beach — Live")) { _, _ ->
-                    openUrl("https://rtsp.me/embed/zidHa95b/")
-                }
-                .setNegativeButton("Back") { _, _ -> showSouthAfricaLive() }
+                .setTitle(category)
+                .setMessage("No direct live video feeds have been verified for this category yet. We will add cameras only when a working live stream is available.")
+                .setPositiveButton("OK", null)
                 .show()
             return
         }
 
         AlertDialog.Builder(this)
-            .setTitle(category)
-            .setMessage("We are checking camera streams for this category. Only working live feeds will be added here.")
-            .setPositiveButton("OK", null)
+            .setTitle(category + " — Live feeds")
+            .setItems(cameras) { _, which -> openUrl(urls[which]) }
+            .setNegativeButton("Back") { _, _ -> showSouthAfricaLive() }
             .show()
     }
 
